@@ -1,0 +1,48 @@
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
+spring:
+  application:
+    name: smart-ticket-backend
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/smart_ticket?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 0
+      connection-timeout: 5000
+      validation-timeout: 3000
+  sql:
+    init:
+      mode: never
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+security:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-seconds: 3600
+
+app:
+  analysis:
+    # E3-103：阈值与权重在 yml 可配
+    category-min-score: ${ANALYSIS_CATEGORY_MIN_SCORE:20}   # 分类 Top1 得分阈值
+    recommend-min-score: ${ANALYSIS_RECOMMEND_MIN_SCORE:20} # E7 推荐得分阈值
+    search-min-score: ${ANALYSIS_SEARCH_MIN_SCORE:10}       # E5 检索得分阈值
+    title-weight: ${ANALYSIS_TITLE_WEIGHT:1.5}              # 关键词命中标题的权重倍数
+    recommend-top: ${ANALYSIS_RECOMMEND_TOP:3}              # E7 推荐条数
+    search-top: ${ANALYSIS_SEARCH_TOP:5}                    # E5 检索条数
+
